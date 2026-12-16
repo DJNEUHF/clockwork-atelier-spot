@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clockwork Atelier: Spot the Difference!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- HUD -->
+  <header id="hud">
+    <div id="hud-left">
+      <span id="scene-icon">🕰</span>
+      <div>
+        <div id="scene-name">The Grandfather Clock</div>
+        <div id="scene-sub">Scene 1 of 6 · find 7 differences</div>
+      </div>
+    </div>
+    <div id="dots" aria-label="differences found"></div>
+    <div id="hud-right">
+      <div class="hud-stat"><span class="hud-label">TIME</span><span id="timer">0:00</span></div>
+      <div class="hud-stat"><span class="hud-label">SCORE</span><span id="score">0</span></div>
+      <button id="hint-btn" type="button" title="Hint (H)">🔧 Hint <span id="hint-count">×3</span></button>
+    </div>
+  </header>
+
+  <!-- Dual panels -->
+  <main id="panels">
+    <figure class="panel" id="panel-a-wrap">
+      <canvas id="panel-a" width="620" height="560"></canvas>
+      <figcaption class="badge">A</figcaption>
+    </figure>
+    <figure class="panel" id="panel-b-wrap">
+      <canvas id="panel-b" width="620" height="560"></canvas>
+      <figcaption class="badge">B</figcaption>
+    </figure>
+    <div id="combo-pop" hidden>x3!</div>
+    <div id="toast" hidden></div>
+  </main>
+
+  <footer id="footbar">
+    <span>Click either picture to mark a difference</span>
+    <span class="keys"><b>H</b> hint · <b>R</b> restart · <b>N</b> next · <b>←↑↓→</b> + <b>Space</b> keyboard play</span>
+  </footer>
+
+  <!-- Title overlay (shot 1) -->
+  <section id="title-overlay" class="overlay">
+    <div id="title-card">
+      <div id="title-plaque">
+        <h1>Clockwork<br>Atelier</h1>
+        <p id="title-sub">Spot the Difference!</p>
+      </div>
+      <canvas id="title-pip" width="220" height="230"></canvas>
+      <p id="title-blurb">Pip the apprentice cat has been tinkering again.<br>
+      Seven things in every scene are not as they were…</p>
+      <button id="play-btn" type="button">▶&nbsp; PLAY</button>
+      <div id="feature-badges">
+        <span>★ 42 Differences</span><span>★ 6 Scenes</span><span>★ Hints &amp; Combos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Level-clear / final-win overlay -->
+  <section id="clear-overlay" class="overlay" hidden>
+    <div id="clear-card">
+      <canvas id="clear-pip" width="200" height="210"></canvas>
+      <h2 id="clear-title">Scene Clear!</h2>
+      <div id="clear-stars">★★★</div>
+      <p id="clear-stats"></p>
+      <button id="next-btn" type="button">Next Scene ▶</button>
+    </div>
+  </section>
+
+  <!-- Variety overlay (shot 4): six scene postcards -->
+  <section id="variety-overlay" class="overlay" hidden>
+    <h2 id="variety-title">🕰 Six Scenes to Explore!</h2>
+    <div id="postcards"></div>
+    <p id="variety-sub">42 differences · Pip in every scene · 3 hints each</p>
+  </section>
+</div>
+
+<script src="js/helpers.js"></script>
+<script src="js/pip.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
